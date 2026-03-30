@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Profile Check</title>
+  <style>
+    body {
+      margin:0;
+      font-family: Arial;
+      background:#111;
+      color:#0f0;
+      text-align:center;
+    }
+    h1 { margin-top:80px; }
+    .big { color:red; font-size:30px; }
+  </style>
+</head>
+
+<body>
+
+<h1 id="title">Loading...</h1>
+<p id="status">Initializing...</p>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const name = params.get("name") || "User";
+
+  document.getElementById("title").innerText = "Scanning " + name + "...";
+
+  let steps = [
+    "Connecting to Facebook...",
+    "Checking Profile...",
+    "Analyzing Activity...",
+    "Detecting Issues...",
+    "⚠️ Suspicious Behavior Found!"
+  ];
+
+  let i = 0;
+
+  function run(){
+    if(i < steps.length){
+      document.getElementById("status").innerText = steps[i];
+      i++;
+      setTimeout(run, 1500);
+    } else {
+      finish();
+    }
+  }
+
+  function finish(){
+    document.body.innerHTML = `
+      <h1 class="big">😂 ${name} بھائی پکڑے گئے!</h1>
+      <h2>یہ صرف مزاق تھا 😄</h2>
+    `;
+  }
+
+  run();
+</script>
+
+</body>
+</html>
